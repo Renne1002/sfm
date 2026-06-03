@@ -1,0 +1,29 @@
+name "Productive Bees Comb Processing"
+
+every 20 ticks do
+  input sfm:forge_energy:forge:energy from cube bottom side
+  output sfm:forge_energy:forge:energy to each centrifuges
+  forget
+
+  input minecraft:glass_bottle from interface
+  output to each beehives
+  forget
+
+  if redstone ge 1 then
+    input "productivebees:configurable_(honeycomb|comb)" from each beehives
+    output to buffer
+    forget
+  else
+    input "productivebees:configurable_(honeycomb|comb)" from each beehives, buffer
+    output to each centrifuges
+    forget
+  end
+
+  input *:* except "productivebees:configurable_(honeycomb|comb)" from each beehives
+  output to storage
+  forget
+
+  input item:*:*, fluid:*:* from each centrifuges
+  output item:*:*, fluid:*:* to storage
+  forget
+end
