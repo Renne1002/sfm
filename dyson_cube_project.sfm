@@ -1,0 +1,12 @@
+name "Dyson Cube Project"
+
+every 20 ticks do
+  input sfm:forge_energy:forge:energy from cube bottom side
+  output 1000000 sfm:forge_energy:forge:energy to each sail_railguns,beam_railguns bottom side
+  forget
+
+  input from interface
+  output retain 1 kubejs:allthemodium_solar_sail_package to each sail_railguns bottom side
+  output retain 1 kubejs:allthemodium_beam_package to each beam_railguns bottom side
+  forget
+end

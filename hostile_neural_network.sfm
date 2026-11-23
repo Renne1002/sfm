@@ -1,0 +1,20 @@
+name "Hostile Neural Network"
+
+every 20 ticks do
+  input sfm:forge_energy:forge:energy from cube bottom side
+  output sfm:forge_energy:forge:energy to each simulation_chambers, fabricators
+  forget
+
+  input hostilenetworks:prediction_matrix from interface
+  output to each simulation_chambers
+  forget
+
+  input from simulation_chambers
+  output "hostilenetworks:(overworld|nether|end)_prediction" to storage
+  output hostilenetworks:prediction to d1, d2, d3, d4, d5 round robin by label
+  forget
+
+  input from fabricators
+  output to storage
+  forget
+end

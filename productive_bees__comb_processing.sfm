@@ -1,4 +1,4 @@
-name "Productive Bees Comb Processing"
+name "Productive Bees - Comb Processing"
 
 every 20 ticks do
   input sfm:forge_energy:forge:energy from cube bottom side
@@ -9,17 +9,17 @@ every 20 ticks do
   output to each beehives
   forget
 
-  if redstone ge 1 then
-    input "productivebees:configurable_(honeycomb|comb)" from each beehives
-    output to buffer
-    forget
-  else
-    input "productivebees:configurable_(honeycomb|comb)" from each beehives, buffer
-    output to each centrifuges
-    forget
-  end
+  input "productivebees:(configurable_honeycomb|configurable_comb|honeycomb_milky|comb_milky)" from each beehives
+  output to buffer
+  forget
 
-  input *:* except "productivebees:configurable_(honeycomb|comb)" from each beehives
+  -- NOTE: bufferで遠心分離するかどうかフィルター分離する。ハニカム/ハニカムブロック自体が必要なクラフトがあるため
+
+  input "productivebees:(configurable_honeycomb|configurable_comb|honeycomb_milky|comb_milky)" from to_centrifuge
+  output to each centrifuges slots 1
+  forget
+
+  input *:* except "productivebees:(configurable_honeycomb|configurable_comb|honeycomb_milky|comb_milky)" from each beehives
   output to storage
   forget
 

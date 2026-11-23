@@ -1,0 +1,13 @@
+name "Mycelial Reactor"
+
+every 20 ticks do
+  input from interface
+  output pink_dye to mycelial_pink
+  output "redstone" to mycelial_lava
+  output iron_ingot to mycelial_ingot
+  forget
+
+  input fluid:*:* from interface
+  output fluid:minecraft:lava to mycelial_lava
+  forget
+end

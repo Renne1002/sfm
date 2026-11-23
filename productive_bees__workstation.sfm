@@ -1,0 +1,99 @@
+name "Productive Bees - Workstation"
+
+every 20 ticks do
+  input sfm:forge_energy:forge:energy from cube bottom side
+  output sfm:forge_energy:forge:energy to each breeding_chamber, grower, type_incubator, vh_incubator, centrifuges, bee_placers, type_crafter, vh_crafter
+  forget
+
+  input from interface
+  output glass_bottle to each bottlers
+  output rose_bush, productivebees:bee_cage to breeding_chamber, vh_breeding_chamber, catcher
+  output egg to type_incubator slots 0
+  output productivebees:honey_treat to type_crafter, vh_crafter slots 10
+  output productivebees:honey_treat to grower, vh_grower
+  forget
+
+  ------------------------------
+  -- VERY HIGH生産ライン
+  ------------------------------
+  input from vh_breeding_chamber
+  output to vh_grower
+  forget
+
+  if redstone gt 1 then
+    input sfm:forge_energy:forge:energy from cube bottom side
+    output sfm:forge_energy:forge:energy to vh_breeding_chamber, vh_grower
+    forget
+
+    input from vh_grower
+    output retain 1 to each bee_placers
+    forget
+  end
+
+  -- NOTE: bee_placers が蜂を配置し、bottlersが潰し、Item collectorが回収してsqushed beesに入れる
+
+  input from squshed_bee
+  output to each centrifuges
+  forget
+
+  input from each centrifuges
+  output productivebees:gene to gene_indexer
+  output the_bumblezone:bee_stinger to stinger
+  forget
+
+  -- NOTE: indexerが100%の遺伝子を合成したらpipezのフィルターで100% VH遺伝子と100% type遺伝子を分離する
+
+  input from vh_gene
+  output to vh_crafter slots 11
+  forget
+
+  input from vh_crafter
+  output to vh_incubator
+  forget
+
+  input from vh_nize_buffer
+  output to vh_incubator
+  forget
+
+  input from vh_incubator
+  output to buffer
+  forget
+
+
+  ------------------------------
+  -- 繁殖ライン・Catcher
+  ------------------------------
+  input from breeding_chamber
+  output to grower
+  forget
+
+  input from grower
+  output to buffer
+  forget
+
+  input from catcher
+  output to buffer
+  forget
+
+  ------------------------------
+  -- 種族遺伝子抽出ライン
+  ------------------------------
+  input from sqush_chest
+  output to each bee_placers
+  forget
+
+  -- NOTE: bee_placers が蜂を配置し、bottlersが潰し、Item collectorが回収してcentrifugesに入れる
+  -- NOTE: indexerが100%の遺伝子を合成したらpipezのフィルターで100% VH遺伝子と100% type遺伝子を分離する
+
+  input from type_gene
+  output to type_crafter slots 11
+  forget
+
+  input from type_crafter
+  output to type_incubator
+  forget
+
+  input from type_incubator
+  output to buffer
+  forget
+end

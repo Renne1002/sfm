@@ -1,0 +1,19 @@
+name "Create"
+
+every 20 ticks do
+  input from mechanical_press
+  output to mechanical_press_pp
+  forget
+
+  input from rolling_mill
+  output to rolling_mill_pp
+  forget
+
+  input from mechanical_mixer
+  output to mechanical_mixer_pp
+  forget
+
+  input fluid:*:*, item:*:* from each item_drains, item_drain_depos
+  output fluid:*:*, item:*:* to item_drain_pp
+  forget
+end

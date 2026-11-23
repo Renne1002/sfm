@@ -1,0 +1,33 @@
+name "Modular Bees"
+
+every 20 ticks do
+  if redstone gt 1 then
+    input sfm:forge_energy:forge:energy from cube bottom side
+    output sfm:forge_energy:forge:energy to each overclockers west side
+    forget
+
+    input item:*:* from interface
+    output modularbees:electrode_netherite to each overclockers
+    output minecraft:honey_block to each treaters
+    output minecraft:glass_bottle to each beehives
+    forget
+
+    input "productivebees:(configurable_honeycomb|configurable_comb|honeycomb_milky|comb_milky)" from each beehives
+    output to buffer
+    forget
+
+    -- NOTE: bufferで遠心分離するかどうかフィルター分離する。ハニカム/ハニカムブロック自体が必要なクラフトがあるため
+
+    input "productivebees:(configurable_honeycomb|configurable_comb|honeycomb_milky|comb_milky)" from to_centrifuge
+    output to each centrifuges slots 1
+    forget
+
+    input *:* except "productivebees:(configurable_honeycomb|configurable_comb|honeycomb_milky|comb_milky)" from each beehives
+    output to storage
+    forget
+
+    input item:*:*, fluid:*:* from each centrifuges
+    output item:*:*, fluid:*:* to storage
+    forget
+  end
+end

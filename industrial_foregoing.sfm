@@ -1,0 +1,78 @@
+name "Industrial Foregoing"
+
+every 20 ticks do
+  input sfm:forge_energy:forge:energy from cube bottom side
+  output sfm:forge_energy:forge:energy to each
+    latex_processing_units,
+    bio_reactors,
+    sewers,
+    sewage_composters,
+    mob_slaughter_factories,
+    plant_sowers,
+    plant_gatherers,
+    plant_sowers,
+    plant_fertilizers
+    -- NOTE: Mob静止室系はエネルギー消費が多いため直接給電する
+    -- laser_bases,
+    -- laser_drills
+  forget
+
+  -- 乾燥ゴム
+  input fluid:industrialforegoing:latex, fluid:minecraft:water from interface
+  output fluid:industrialforegoing:latex, fluid:minecraft:water to each latex_processing_units top side
+  forget
+  if storage has < 1000 industrialforegoing:dryrubber then
+    input from each latex_processing_units bottom side
+    output industrialforegoing:dryrubber to storage
+    forget
+  end
+
+  -- バイオ燃料
+  input fluid:minecraft:water, carrot from interface
+  output fluid:minecraft:water, carrot to each bio_reactors top side
+  forget
+  if storage has < 1000000 fluid:industrialforegoing:biofuel then
+    input fluid:industrialforegoing:biofuel from each bio_reactors bottom side
+    output fluid:industrialforegoing:biofuel to storage
+    forget
+  end
+
+  -- 汚水・エッセンス
+  input fluid:industrialforegoing:sewage, fluid:industrialforegoing:essence from sewers bottom side
+  output fluid:industrialforegoing:sewage, fluid:industrialforegoing:essence to storage
+  forget
+
+  -- 汚水 -> 肥料
+  input fluid:industrialforegoing:sewage from storage
+  output fluid:industrialforegoing:sewage to each sewage_composters top side
+  forget
+
+  if storage has < 1000 industrialforegoing:fertilizer then
+    input industrialforegoing:fertilizer from each sewage_composters bottom side
+    output industrialforegoing:fertilizer to storage
+    forget
+  end
+
+  -- 液状肉・ピンクスライム
+  input fluid:industrialforegoing:pink_slime, fluid:industrialforegoing:meat from mob_slaughter_factories bottom side
+  output fluid:industrialforegoing:pink_slime, fluid:industrialforegoing:meat to storage
+  forget
+
+  -- 汚泥
+  input from interface
+  output carrot to each plant_sowers top side
+  forget
+
+  input fluid:industrialforegoing:sludge, item:*:* from plant_gatherers bottom side
+  output fluid:industrialforegoing:sludge, item:*:* to storage
+  forget
+
+  input from storage
+  output industrialforegoing:fertilizer to each plant_fertilizers top side
+  forget
+
+  -- Mob静止室
+  input fluid:*:* from each laser_bases bottom side
+  output fluid:*:* to storage
+  forget
+end

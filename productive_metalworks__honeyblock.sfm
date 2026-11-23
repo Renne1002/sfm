@@ -1,0 +1,13 @@
+name "Productive Metalworks - Honey Block"
+
+every 20 ticks do
+  if redstone gt 1 then
+    input fluid:productivebees:honey from interface
+    output fluid:productivebees:honey to each basins
+    forget
+
+    input from each basins
+    output honey_block to interface
+    forget
+  end
+end

@@ -1,0 +1,17 @@
+name "Hydroponic Bed"
+
+every 70 ticks do
+  if redstone gt 1 then
+    input sfm:forge_energy:forge:energy from cube bottom side
+    output 10000000 sfm:forge_energy:forge:energy to each hydroponic_beds top side
+    forget
+
+    input fluid:minecraft:water, fluid:industrialforegoing:ether_gas from interface
+    output fluid:minecraft:water, fluid:industrialforegoing:ether_gas to each hydroponic_beds top side
+    forget
+
+    input from hydroponic_beds bottom side
+    output to storage
+    forget
+  end
+end
